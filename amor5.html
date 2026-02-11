@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para MI PASTELITO ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #ffd9e6;
+  font-family: 'Great Vibes', cursive;
+}
+
+.carta {
+  background: #fffaf0;
+  width: 600px;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+h1 { color: #c94f6d; font-size: 48px; font-weight: normal; }
+#contador { color: #c94f6d; font-size: 26px; }
+p { font-size: 26px; line-height: 1.5; }
+button { font-family: 'Great Vibes', cursive; font-size: 26px; }
+
+.gatos img { width: 90px; margin: 5px; }
+
+.corazon {
+  position: absolute;
+  color: #d94c6a;
+  font-size: 18px;
+  opacity: 0;
+  animation: aparecer 1s forwards;
+}
+
+@keyframes aparecer {
+  to { opacity: 1; transform: scale(1); }
+}
+
+.corazon-animado {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 22px;
+  animation: subir 3s linear forwards;
+}
+
+@keyframes subir {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-800px); opacity: 0; }
+}
+
+.teamo {
+  position: absolute;
+  top: 15%;
+  width: 100%;
+  text-align: center;
+  font-size: 70px;
+  color: #c94f6d;
+  opacity: 0;
+  animation: aparecerTexto 2s forwards;
+}
+
+@keyframes aparecerTexto {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+  <h1>Para Emily Urgilez</h1>
+
+  <p id="contador"></p>
+
+  <p>
+Amor se que a veces no soy lo suficiente y no te puedo dar lo que deseas se que te gusta lo manual pero no suelo ser bueno en eso asi que te entrego algo que aprendi a realizar hace mucho tiempo y es algo especial, toda la vida quiero estar junto a ti y darte todo lo que tengo de mi como te dije una vez cuando no encuentre una forma de demostrarte amor la inventare y asi lo hare toda la vida hasta que pasemos al otro lado y aun asi mi alma estara enamorada de la tuya para la eternidad algun dia podre darte todo lo que mereces mientras tanto te doy todo mi amor y lo que consiga gracias por nunca abandonarme, apoyarme y cuidarme sin importar nada quiero que sepas que eres la mejor mujer del universo.
+  </p>
+
+  <div class="gatos">
+    <img src="https://cdn-icons-png.flaticon.com/512/1818/1818400.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/1818/1818401.png">
+  </div>
+
+  <button onclick="sorpresa()"
+  style="margin-top:15px;padding:12px 24px;border:none;border-radius:25px;background:#c94f6d;color:white;cursor:pointer;">
+  Toca aquí Emily
+  </button>
+</div>
+
+<!-- AUDIO -->
+<audio id="musica" preload="auto">
+  <source src="./cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const fechaNovios = new Date(2022, 5, 27);
+
+function actualizarContador() {
+  const ahora = new Date();
+  const diferencia = ahora - fechaNovios;
+
+  const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor(diferencia / (1000 * 60 * 60)) % 24;
+  const minutos = Math.floor(diferencia / (1000 * 60)) % 60;
+
+  document.getElementById("contador").innerText =
+    "Nuestra historia empezó hace " + dias + " días, " + horas + " horas y " + minutos + " minutos";
+}
+setInterval(actualizarContador, 1000);
+actualizarContador();
+
+/* árbol */
+const puntosArbol = [
+  [0,0],[0,-20],[0,-40],[0,-60],[0,-80],
+  [-20,-60],[20,-60],
+  [-30,-90],[-10,-100],[10,-100],[30,-90],
+  [-40,-120],[-20,-130],[0,-140],[20,-130],[40,-120]
+];
+
+let i = 0;
+
+function crearArbol() {
+  if (i >= puntosArbol.length) return;
+
+  const heart = document.createElement("div");
+  heart.className = "corazon";
+  heart.innerHTML = "❤";
+
+  heart.style.left = (window.innerWidth/2 + puntosArbol[i][0]) + "px";
+  heart.style.top = (window.innerHeight/2 + 150 + puntosArbol[i][1]) + "px";
+
+  document.body.appendChild(heart);
+  i++;
+}
+setInterval(crearArbol, 300);
+
+/* botón sorpresa */
+function sorpresa() {
+  lanzarCorazones();
+  mostrarTeAmo();
+
+  const audio = document.getElementById("musica");
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    alert("Toca el botón otra vez para reproducir la canción 💗");
+  });
+}
+
+function lanzarCorazones() {
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.className = "corazon-animado";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }, i * 120);
+  }
+}
+
+function mostrarTeAmo() {
+  const texto = document.createElement("div");
+  texto.className = "teamo";
+  texto.innerText = "TE AMO";
+  document.body.appendChild(texto);
+}
+</script>
+
+</body>
+</html>
